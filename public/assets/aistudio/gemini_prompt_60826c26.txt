@@ -1,0 +1,12 @@
+Read PROGRESS.md and the code first. Use the attached images as references and keep all art original. Do not break working features.
+
+Files: gameplay_storyboard.png = game flow and HUD positions; menu_shop.png = shop with side tabs; menu_index.png = pet index; animations.png = player and egg animations.
+
+1. Force landscape.
+2. HUD positions: Settings top-left; Shop and Index left middle; joystick bottom-left; 5 item slots bottom-centre; Jump bottom-right; egg timer top-centre; money and Speed right side; event messages below the timer. Show Drop only while carrying, above Jump. Nothing overlaps.
+3. Shop: tabs Trails, Treadmill, Base, Gear, Mounts, Skins; cards with icon, name, price, Buy/Equipped; close X; pop-in animation.
+4. Index: a tab per biome, unknown pets shown as ???, Claim buttons with red badge, progress count.
+5. Animations: idle, run, jump with landing dust, carry egg overhead, hit and fall, egg shake, crack, reveal.
+6. Show arrows on the ground to the next goal and a big RUN! warning during a chase.
+
+Do one item at a time, test it, update PROGRESS.md, then continue. Report in Bengali what was done and what was not tested.

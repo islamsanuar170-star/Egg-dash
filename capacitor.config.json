@@ -1,0 +1,15 @@
+{
+  "appId": "com.eggdash.game",
+  "appName": "Egg Dash",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#38bdf8"
+  }
+}

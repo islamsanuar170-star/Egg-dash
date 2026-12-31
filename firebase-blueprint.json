@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "CloudUserProfile": {
+      "title": "Cloud User Profile",
+      "description": "Publicly visible non-PII player profile for Egg Dash cloud saves and leaderboards.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "CloudSaveSnapshot": {
+      "title": "Cloud Save Snapshot",
+      "description": "Owner-only private Egg Dash cloud save summary and serialized progress payload.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "coins": {
+          "type": "number"
+        },
+        "speedStat": {
+          "type": "number"
+        },
+        "rebirths": {
+          "type": "number"
+        },
+        "discoveredCount": {
+          "type": "number"
+        },
+        "saveData": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "coins",
+        "speedStat",
+        "rebirths",
+        "discoveredCount",
+        "saveData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "Leaderboard Entry",
+      "description": "Public leaderboard ranking entry storing non-PII Egg Dash stats.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "coins": {
+          "type": "number"
+        },
+        "speedStat": {
+          "type": "number"
+        },
+        "rebirths": {
+          "type": "number"
+        },
+        "discoveredCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "coins",
+        "speedStat",
+        "rebirths",
+        "discoveredCount",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/CloudUserProfile" },
+      "description": "Non-PII player display profile readable by signed-in players, writable only by the owner."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CloudSaveSnapshot" },
+      "description": "Private owner-only Egg Dash cloud save data and optional email metadata."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard documents containing strictly non-PII scores; owners may only write their own entry."
+    }
+  }
+}

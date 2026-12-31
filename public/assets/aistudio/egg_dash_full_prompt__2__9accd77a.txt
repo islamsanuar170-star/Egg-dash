@@ -1,0 +1,396 @@
+EGG DASH — FULL GAME BUILD PROMPT
+
+ROLE
+You are a senior mobile game developer and game designer. Build a complete 3D mobile game called "Egg Dash". All names, characters, models, icons, music and UI must be original. Do not copy assets or branding from any existing game.
+
+========================================
+0. HOW TO WORK
+========================================
+- First tell me the engine you will use (e.g. Godot, Unity, or web with Three.js) and why. Target Android first; keep iOS possible.
+- Build in the stages listed in section 24, following the progress checklist in section 36.
+- Keep every number (prices, speeds, chances, timers) in data/config files so I can change them without touching code.
+- If something is not specified, choose a sensible default and tell me.
+- All numbers below are starting values. Tune them so progress feels fair.
+- Offline single player with AI rivals. Design the code so real multiplayer can be added later.
+
+========================================
+1. CORE LOOP
+========================================
+Steal an egg from a guarded nest -> escape the guardian -> reach your base -> place egg in pen -> it hatches into a pet -> pet earns coins every second -> buy speed, pen and gear upgrades -> reach harder zones -> collect rarer pets -> rebirth -> repeat.
+
+========================================
+2. CONTROLS AND CAMERA
+========================================
+- Left joystick, right-side camera drag, buttons: Jump, Pick up/Drop, Use gear, Mount.
+- Third-person follow camera with zoom.
+- Context prompts near objects ("Pick up", "Place", "Sell", "Fuse").
+- One egg carried at a time. Heavier eggs slow the carrier.
+
+========================================
+3. SPEED SYSTEM
+========================================
+- "Speed" is a stat shown on screen. Speed gained per step = treadmill value x trail multiplier x boosts. One step = 1 second on the treadmill.
+- Convert the stat to actual movement speed on a logarithmic curve with a maximum, so the character stays controllable at huge numbers.
+- Players can walk into any zone. The required Speed matters when the guardian chases.
+
+========================================
+4. MAPS (13 zones in a long route from spawn)
+========================================
+Zone | Speed | Guardian
+1 Meadow | 0 | Angry Hen
+2 Mirror Lake | 500 | Swan
+3 Dune Desert | 5K | Scorpion
+4 Vine Jungle | 25K | Tiger
+5 Frost Field | 100K | Yeti
+6 Ember Volcano | 500K | Fire Hound
+7 Deep Ocean | 2M | Giant Crab
+8 Dino Valley | 10M | T-Rex
+9 Storm Peaks | 50M | Thunder Bird
+10 Starfield | 250M | Robot Drone
+11 Blossom Garden | 1B | Fox Spirit
+12 Sky Temple | 5B | Stone Titan
+13 Magic Forest | 25B | Forest Dragon
+Each zone has: unique ground, sky, lighting, props, music, one hazard (mud, water, sand, lava, ice, wind, low gravity and so on), nests, a sign showing the required Speed, and a shortcut.
+
+Spawn hub: your base, rival bases, shops, treadmill, fuse machine, index board, daily calendar, event portal, leaderboard.
+
+========================================
+5. GUARDIANS
+========================================
+States: sleep/patrol -> alert -> chase -> return. Starts chasing when its egg is taken. A hit knocks the player down and the egg is lost. Chase stops at the safe line. Each guardian has its own speed, warning sound and animation. Higher zones add a jump or charge attack.
+
+========================================
+6. EGGS
+========================================
+- Rarities and hatch time: Common 10s, Uncommon 30s, Rare 1m, Epic 3m, Legendary 8m, Mythic 15m, Secret 30m, Divine 1h.
+- Nests refill every 5 minutes after a 20-second night. During night nests are closed and the player can train.
+- Show a countdown. Announce rare spawns on screen.
+- Egg size: Small x0.8, Normal x1, Big x1.5, Huge x3, Giant x8 income. Bigger is rarer and heavier.
+
+========================================
+7. PETS
+========================================
+- At least 5 original pets per zone (65+). Each has name, model, rarity, zone, income per second, sell price, idle animation.
+- Income: about 1/s for the weakest pet, growing roughly x8 per zone and more with rarity.
+- Pets walk in the pen and show a label: name, rarity, size, mutation, income.
+- Actions: collect coins, sell, lock (cannot be sold, fused or traded), fuse, trade.
+
+========================================
+8. MUTATIONS
+========================================
+Natural (rolled when the egg spawns): Silver x1.2 (6%), Gold x2.5 (4%), Rainbow x3.5 (1%).
+Special: Bloom x1.25 (blossom incubator), Candy x3 (winter event), Thunder x2.75 (storm event), Frost x2.8 (ice forge), Toxic x2.75 (boss shop), Galaxy x2.5 (space trader).
+One mutation per pet. Each has a clear colour and particle effect. Mutation potions have a shown success chance.
+
+========================================
+9. TREADMILLS (Speed per step / price in coins)
+========================================
+Basic +2 free; Neon +5 15K; Flame +12 250K; Star +30 5M; Golden +80 120M; Frost +100 3B; Lucky +200 75B; Cyber +500 3T; Shadow +1K 50T; Celestial +2K 1Qa.
+
+========================================
+10. TRAILS (only the equipped one counts)
+========================================
+Grey x1.5 100; Green x2 5K; Blue x2.5 75K; Purple x3 1.5M; Gold x3.5 30M; Red x4 750M; Galaxy x5 20B; Secret x7 500B; Eternal x10 12T; Divine x14 300T.
+
+========================================
+11. BASE
+========================================
+- Pen levels 1-20: each level adds pet slots (start 6) and costs much more than the last.
+- Upgrades: hatch speed, coin collector (auto collect), offline earnings (max 8 hours at 50%), base shield (lock the gate for 60s, 5-minute cooldown), carry strength.
+- Base skins change the look only.
+
+========================================
+12. FUSE AND REBIRTH
+========================================
+- Fuse Machine: 3 identical pets + coin fee -> 1 random egg. It can be worse. Show the odds and ask for confirmation.
+- Rebirth: needs a coin and Speed goal. Resets coins, Speed, treadmill and trails; keeps pets index and cosmetics. Gives +5% income permanently and +1 pen slot. Show exactly what will be lost before confirming.
+
+========================================
+13. GEAR
+========================================
+Bat (knock a carrier down), Bear Trap (holds for 3s), Speed Coil, Jump Boots, Smoke Bomb (lose the guardian), Freeze Ray, Invisibility Cloak, Teleport Home (cannot be used while carrying). Each has price and cooldown.
+
+========================================
+14. RIVALS (AI)
+========================================
+5 bots with names, bases, pets and different styles (greedy, sneaky, aggressive, careful, collector). They train, steal from nests and from each other, attack the player and defend their base. The player can steal from their pens. Difficulty scales with the player. New players get 5 minutes of protection.
+
+========================================
+15. BOSS AND WORLD EVENTS
+========================================
+- Every 30 minutes: 5-minute Sky Storm; crystals fall; trade them for a Storm Egg or Thunder mutation.
+- Rift Boss: fight it with gear, earn Boss Tokens, spend in Boss Shop.
+- Hungry Monster: feed it pets for a chance at a special egg.
+- Lucky Night: higher mutation chance.
+- Travelling Trader: appears at random with rotating stock.
+
+========================================
+16. SEASONAL EVENT WORLD
+========================================
+Portal near spawn. Winter theme first: 3 zones, event currency (Snow Bells), event eggs and pets, a candy mine with a pickaxe, event shop, boss castle. Events turn on/off from config so new themes can be added.
+
+========================================
+17. REWARDS
+========================================
+- 14-day calendar: 1 coins, 2 Speed, 3 egg, 4 coins, 5 2x income 15m, 6 Speed, 7 rare egg, 8 coins, 9 trail, 10 2x Speed 15m, 11 epic egg, 12 base skin, 13 mutation potion, 14 exclusive mount. A missed day does not reset.
+- Playtime gifts at 5, 15, 30, 60 minutes.
+- Daily spin with visible odds.
+- Index: reward for each new pet and for completing a zone.
+- Daily and weekly quests, achievements.
+
+========================================
+18. MOUNTS, TRADING, SOCIAL
+========================================
+- Mounts add movement style and a small Speed bonus.
+- Trade with bots: both sides confirm twice, 5-second countdown, locked pets excluded.
+- Gift eggs to a friendly bot.
+- Leaderboards: coins/s, Speed, rebirths, index.
+
+========================================
+19. SHOP AND MONETIZATION
+========================================
+In-game coins only in the first version. No real-money purchases, no ads. Keep a shop structure that can be extended later.
+
+========================================
+20. UI
+========================================
+Top: coins, income/s, Speed, rebirth count. Left: Shop, Index, Daily, Quests. Right: gear and action buttons. Minimap with zones and nest timer. Inventory with sort and filter. Short number format (K, M, B, T, Qa). Big buttons for phones. Language option: English and Bengali.
+
+========================================
+21. ART AND AUDIO
+========================================
+Bright, chunky, blocky low-poly 3D, original designs. Rarity colours and glow. Hatch animation with reveal, coin popups, screen shake on hit. Music per zone, sounds for alert, hit, hatch, purchase. Separate volume sliders.
+
+========================================
+22. SAVE AND SAFETY
+========================================
+Auto-save every 30s and after important actions; versioned save data with backup; offline earnings on return; guard against clock changes for daily rewards; no personal data collected.
+
+========================================
+23. PERFORMANCE
+========================================
+30+ FPS on a 3 GB RAM Android phone. Load only nearby zones, reuse objects, low-graphics option.
+
+========================================
+24. BUILD STAGES
+========================================
+1 Movement, camera, Meadow, one guardian
+2 Egg pickup, base, hatching, income, save
+3 Speed, treadmills, trails, shops
+4 Zones 2-6, pets, mutations, sizes
+5 Bots, stealing, gear
+6 Pen upgrades, fuse, rebirth, index
+7 Daily rewards, quests, gifts
+8 Zones 7-13
+9 World events, boss, event world, mounts, trading
+10 Balance, tutorial, audio, performance, final testing
+
+========================================
+25. DONE MEANS
+========================================
+No crashes; first hatch within 1 minute; first upgrade within 3 minutes; save survives restart; no way to duplicate pets or get negative coins; every button works; tutorial teaches the whole loop.
+
+Start now: give me the engine choice, folder structure and Stage 1.
+
+========================================
+26. EXTRA DETAILS (include in the stages above)
+========================================
+Edge rules:
+- Dropped egg stays 15s; anyone can pick it up; then it returns to its nest.
+- Night starts while carrying: the carrier keeps the egg.
+- Pen full: warn before pickup and offer to sell a pet.
+- App closed while carrying: the egg is lost. Closed while hatching: the timer continues.
+- Player stuck or fallen off map: "Return to base" button.
+- A safe line in front of each base and at spawn.
+- Stolen pets: maximum 1 per 10 minutes from the player; locked pets cannot be stolen.
+
+More features:
+- Season pass (free track only) with missions.
+- Fishing lagoon: fish up 7 relics to open a secret zone.
+- Secret fusion questline in Magic Forest.
+- Racing mini-event with its own shop.
+- Incubator that charges over time and adds a mutation.
+- Welcome gift of starting Speed for new players.
+- Redeem-code box (codes read from config).
+- Stats page, photo mode, pet favourites.
+
+Settings and comfort:
+- Pause, graphics quality, camera sensitivity, button size and position, vibration on/off.
+- Optional notifications for hatched eggs and daily reward.
+- Works fully offline. Reset progress needs two confirmations.
+- Debug menu (developer builds only) to add coins and Speed for testing.
+
+========================================
+27. BUG AND GLITCH PREVENTION (mandatory in every stage)
+========================================
+Code rules:
+- One clear owner and state for every egg and pet (nest, carried, dropped, pen, fusing, trading, sold). No item can be in two states.
+- Purchases, sales, fusing, trading and reward claims run once only, even with rapid double taps. Check the balance and apply the change together.
+- Money and Speed never go negative, overflow or show NaN. Use a big-number type.
+- Use frame-rate independent movement and timers.
+- Save to a temporary file, then replace; keep a backup and recover from a corrupted save.
+
+Test after every stage:
+- Walls, floors, slopes and fast movement: no falling through or getting stuck.
+- Guardian cannot get stuck, leave its zone or hit through walls.
+- Pick up, drop, get hit, mount, rebirth and teleport at the same moment.
+- Close the app during hatching, buying, fusing and trading, then reopen.
+- Change the phone clock; rotate the screen; receive a call; go to background.
+- Play 30 minutes continuously: no crash, memory growth or slowdown.
+- UI fits small and large phones; no button is hidden or overlapping.
+
+Reporting:
+- Write automated tests for economy, inventory and save.
+- For each bug: cause, fix, and a re-test. Do not start the next stage while a serious bug is open.
+- Never say something works unless you ran it. Say clearly what was not tested.
+
+========================================
+28. MORE FEATURES (use original names; build after section 24 stages)
+========================================
+- Black market dealer: appears at random times and places with a screen alert; limited stock of mutations, weapons, bat skins and base skins for coins; leaves without warning.
+- Bounty hunter: snowstorms reveal hidden bunkers; defeat bounties, collect scrap, trade for an egg and a mutation; big reward pet at 100 bounties.
+- Fishing lagoon: several rods, 100 catch milestones, pearls traded for a mutation, a half-hourly sea monster race.
+- Alien zone (14th zone): reached by a ship that must be repaired.
+- Space invasion event: signal decoder, deliver 3 abducted eggs, trade debris.
+- Castle boss: monsters fill a rage meter; at 100% the gate opens for 90s. Boss health grows with each helper. 30-tier boss pass, one tier per win (free).
+- Mech boss laboratory with samples and an experiment shop.
+- Angels and Demons zone with a secret shrine; an enchanted butterfly shrine for a guaranteed mutation.
+- Shooting stars and a repeating mount race with its own shop and racing pets.
+- Hidden fishing spot under the map that can give a secret key to a haunted manor.
+
+========================================
+29. ALL PLACES TO BUY THINGS (every one must exist and work)
+========================================
+Place | Where | Currency | Sells
+Trail Shop | spawn | coins | all trails (section 10)
+Treadmill Upgrade | base | coins | all treadmills (section 9)
+Pen Board | base | coins | pen levels and pet slots
+Upgrade Machine | base | coins | hatch speed, auto collect, offline earnings, shield, carry strength
+Gear Shop | spawn | coins | all gear (section 13)
+Mount Stable | spawn | coins | mounts
+Skin Shop | spawn | coins | base skins, bat skins
+Sell Stall | spawn | - | sell pets for coins
+Black Market Dealer | random | coins | mutations, weapons, skins
+Boss Shop | boss area | Boss Tokens | mutation potion, boss items
+Storm Shop | storm event | Storm Crystals | Storm Egg, Thunder mutation
+Lab Shop | mech laboratory | Samples | experiment mutations
+Bounty Trader | near spawn | Scrap, Bounty DNA | Bounty Egg, mutation
+Fishing Shop | lagoon | coins | rods, bait
+Pearl Trader | lagoon | Pearls | mutation
+Race Shop | race track | Race Tokens | racing pets, Nitro mutation
+Ice Forge | frost world | Fragments | frost mutations
+Event Shop, Candy Exchange | event world | Snow Bells, Candy | event eggs, pets, mutation
+
+Every shop needs: item icon, description, price, owned/equipped state, "not enough" message, confirmation for expensive items, and a timer for rotating stock. All currencies are earned by playing; no real money.
+
+========================================
+30. STARS, MOUNTS, VEHICLES, RIVER
+========================================
+- Star Seller NPC at spawn: sells Mount Stars for coins, max 5 per week. Free Star Drop on some nights.
+- A star used on a pet makes it a mount permanently (confirm first).
+- Race every 30 minutes: trophies, race shop, win pass with 5 racing pets.
+- Vehicle Shop (our own addition): scooter, bike, kart, sports car, monster truck, boat, hoverboard. Each has price, speed bonus and skin. No vehicles while carrying an egg.
+- River (our own addition) running between zones: bridges, boat travel, fishing spots.
+
+========================================
+31. MUTATION ITEM SHOPS
+========================================
+Each special mutation has its own item sold at its event shop: item price in that currency, success chance shown, one mutation per pet, item used up even on failure (warn first).
+
+========================================
+32. UPDATE ORDER (release as content packs, weekly style)
+========================================
+1 Blossom zone and incubator. 2 Temple zone and Hungry Monster. 3 Rift boss and Boss Tokens. 4 Angels and Demons. 5 Scientist samples and experiment shop. 6 Laboratory mech boss and egg trade-ins. 7 Enchanted Forest and butterfly shrine. 8 Mounts, stars, racing. 9 Halloween dimension. 10 Haunted manor and pumpkin boss. 11 Space invasion. 12 Alien zone and fishing. 13 Storm zone and black market. 14 Turkey boss and shop. 15 Frozen dragon world and forge. 16 Bounty hunter. 17 Christmas world. 18 Castle boss and boss pass.
+
+========================================
+33. CUSTOMISATION AND UI OPTIONS (220 items)
+========================================
+Store all in one data file. Add a Customise menu with live preview, buy/equip and reset to default. Cosmetics never change game balance. Accessibility and layout settings are free.
+
+UI colour themes (20): Red, Orange, Yellow, Lime, Green, Teal, Cyan, Sky, Blue, Navy, Purple, Violet, Pink, Rose, Brown, Gold, Silver, White, Black, Rainbow.
+
+Button styles (12): Round, Square, Pill, Glass, Wood, Stone, Candy, Neon, Pixel, Metal, Paper, Crystal.
+
+HUD layout options (12): Coin position, Speed position, Menu side, Joystick position, Joystick size, Button size, Button opacity, Minimap position, Minimap size, Minimap on/off, Timer position, Left-handed mode.
+
+Text and accessibility (10): Small text, Medium text, Large text, Bold text, High contrast, Colour-blind mode, Reduced motion, Reduced flashing, English, Bengali.
+
+Name tag colours (20): Red, Orange, Yellow, Lime, Green, Teal, Cyan, Sky, Blue, Navy, Purple, Violet, Pink, Rose, Brown, Gold, Silver, White, Black, Rainbow.
+
+Trail effect colours (cosmetic) (20): Red, Orange, Yellow, Lime, Green, Teal, Cyan, Sky, Blue, Navy, Purple, Violet, Pink, Rose, Brown, Gold, Silver, White, Black, Rainbow.
+
+Base floor colours (20): Red, Orange, Yellow, Lime, Green, Teal, Cyan, Sky, Blue, Navy, Purple, Violet, Pink, Rose, Brown, Gold, Silver, White, Black, Rainbow.
+
+Base fence colours (20): Red, Orange, Yellow, Lime, Green, Teal, Cyan, Sky, Blue, Navy, Purple, Violet, Pink, Rose, Brown, Gold, Silver, White, Black, Rainbow.
+
+Bat skins (20): Red, Orange, Yellow, Lime, Green, Teal, Cyan, Sky, Blue, Navy, Purple, Violet, Pink, Rose, Brown, Gold, Silver, White, Black, Rainbow.
+
+Egg pen decorations (20): Tree, Bush, Flower bed, Fountain, Lamp, Bench, Flag, Statue, Pond, Rock, Mushroom, Snowman, Pumpkin, Lantern, Balloon, Arch, Windmill, Campfire, Sign, Trophy.
+
+Character hats (16): Cap, Crown, Helmet, Wizard, Cowboy, Chef, Pirate, Viking, Santa, Party, Halo, Horns, Headphones, Beanie, Top hat, Flower crown.
+
+Character outfits (12): Explorer, Ninja, Knight, Astronaut, Farmer, Diver, Racer, Scientist, Hero, Winter, Summer, Royal.
+
+Emotes (10): Wave, Dance, Cheer, Laugh, Sit, Spin, Jump, Bow, Clap, Point.
+
+Hatch animations (8): Sparkle, Burst, Fire, Ice, Lightning, Bubbles, Confetti, Stars.
+
+========================================
+34. ORIGINAL DESIGN GUIDE (create our own art; do not copy any game's characters)
+========================================
+You may study general references (real animals, low-poly art, lighting), but every pet, egg and effect must be newly designed.
+Style: big heads, small legs, large shiny eyes, chunky low-poly shapes, soft outlines. Make a model sheet (front, side, colours) for each pet and show me Zone 1 for approval first.
+
+Pets (weakest to strongest):
+1 Meadow: puff chick, clover bunny, acorn hamster, daisy calf, sunflower lion cub.
+2 Lake: bubble frog, reed duckling, lily turtle, pearl otter, mist serpent.
+3 Desert: pebble lizard, cactus hedgehog, dune fox, clay camel, sun sphinx kitten.
+4 Jungle: leaf gecko, coconut monkey, vine sloth, drum toucan, jade panther.
+5 Frost: snowball seal, scarf penguin, icicle hare, crystal reindeer, aurora wolf.
+6 Volcano: ember newt, coal pup, magma snail, flame ram, lava drake.
+7 Ocean: coral seahorse, jelly puff, shell crab, lantern fish, tide whale.
+8 Dino: egg-cap raptor, frill pup, plate tortoise, sail lizard, meteor rex.
+9 Storm: cloud lamb, static mouse, kite hawk, thunder yak, storm griffin.
+10 Space: moon blob, antenna cat, ring puppy, comet fox, nebula whale.
+11 Blossom: petal mochi, tea panda, paper crane, koi spirit, blossom deer.
+12 Sky temple: halo duckling, scroll owl, pillar bear, cloud lion, sun phoenix.
+13 Magic forest: mushroom pup, lantern moth, rune badger, moss stag, ancient dragon.
+
+Eggs: one design per zone matching its theme (speckled, lily-patterned, cracked sandstone, leaf-wrapped, frosted, glowing lava, pearl shell, fossil, lightning stripes, starry, petal, golden rings, glowing runes). Glow and size show rarity and weight.
+
+Hatch sequence (3-5s, skippable): egg shakes three times, cracks spread with light in the rarity colour, shell bursts into pieces, pet jumps out and does a happy move, card shows name, rarity, income, size and mutation. Higher rarities add camera zoom, bigger particles and a unique sound. Mutations change material: silver metal, gold shine, rainbow colour cycle, frost crystals, thunder sparks.
+
+========================================
+35. ANDROID COMPATIBILITY (mandatory)
+========================================
+- Minimum Android 8.0 (API 26). Support every version up to Android 16 and newer. Target the newest stable API level; check the current Google Play requirement before building.
+- Pick an engine version that officially supports this range.
+- Include arm64-v8a and armeabi-v7a; support 16 KB memory page sizes.
+- Handle notches, cutouts, edge-to-edge screens, gesture navigation, tablets, foldables, split screen and resizing.
+- Ask notification permission on Android 13+; the game must work if refused. Request no unneeded permissions.
+- Save in app-private storage.
+- Low-graphics mode for old 2-3 GB phones.
+- Test on emulators for API 26, 28, 29, 31, 33, 34, 35, 36 and the newest available, plus real phones. Report which were tested and which were not.
+- Deliver a signed APK for direct install and an AAB for Play Store. Tell me to back up the signing key.
+
+========================================
+36. TASK LIST AND PROGRESS (do this first)
+========================================
+- Before coding, list every feature from sections 1-35, grouped under the stages in section 24, as a numbered checklist. Place zones, content packs, shops and cosmetics in the right stage so nothing is missed. Keep it in PROGRESS.md.
+- Status marks: [ ] waiting, [~] working now, [x] done and tested, [!] problem.
+- Show the list and mark each task as you go: "Now working on 12 of N". When one is done, mark [x] and start the next one without asking me.
+- Never mark [x] unless it was run and tested.
+- Stop and ask only for a serious bug, a decision only I can make, or something that needs my phone.
+- If you run out of space or time, save PROGRESS.md and say exactly where to continue. When I say "continue", resume from there without redoing finished work.
+- After each stage give a short summary and a runnable build.
+
+========================================
+37. GAME FEEL (top priority)
+========================================
+- Fully 3D. Give the fast, funny, tense feel of a multiplayer egg-heist tycoon, with entirely original names, art, map layout, sound and UI.
+- Instant controls, quick acceleration, bouncy character, ragdoll on hit, camera shake, heavy-egg wobble.
+- Chase tension: warning sound, music speeds up, guardian gets visibly angry, safe line glows.
+- Rewards feel: coin bursts, rising numbers, big reveal for rare hatches, server-style announcements from bots.
+- Always a next goal on screen; a new upgrade every few minutes early on.
+- A lively base street with bots running, stealing and showing off pets.
+- After Stage 2, ask me to play and rate controls, chase and hatching; tune until I approve.

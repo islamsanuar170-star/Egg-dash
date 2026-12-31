@@ -1,0 +1,6 @@
+{
+  "name": "Egg Dash",
+  "description": "A bright, chunky 3D egg-heist tycoon game. Steal eggs from guarded nests across 13 zones, outrun guardians, hatch rare mutated pets, upgrade your base, race rival bots, and rebirth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
